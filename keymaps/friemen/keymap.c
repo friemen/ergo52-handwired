@@ -32,6 +32,7 @@ enum custom_keycodes {
   M_DTKW,
   M_DTMS,
   M_IDWQSHB,
+  M_IDWBVG,
   M_OVSMSUP,
   M_SNAPS,
   M_WHEREBY
@@ -130,7 +131,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_TEXT] = LAYOUT_default(
     _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______, \
     _______,   _______,  M_WHEREBY,  _______,   _______,   _______,   _______,   _______,   M_IDWQSHB, M_OVSMSUP, _______,   _______, \
-    _______,   _______,   M_SNAPS,   M_DTMS,    _______,   _______,   _______,   _______,   M_DTKW,    _______,   _______,   _______, \
+    _______,   _______,   M_SNAPS,   M_DTMS,    _______,   M_IDWBVG,  _______,   _______,   M_DTKW,    _______,   _______,   _______, \
     _______,   _______,   _______,   _______,   _______,  M_BFNBGBM,  _______,   _______,   _______,   _______,   _______,   _______, \
                                                 _______,   _______,   _______,   _______ \
   )
@@ -220,6 +221,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   case M_DTMS:
     if (record->event.pressed) {
       SEND_STRING("DTMS-");
+    }
+    return true;
+  case M_IDWBVG:
+    if (record->event.pressed) {
+      SEND_STRING("IDWBVG-");
     }
     return true;
   case M_IDWQSHB:
